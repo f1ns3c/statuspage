@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 jobs:
-  name: lint_py_checker
+
   build:
+    name: lint_py_checker
     runs-on: ubuntu-24.04
 
     steps:
