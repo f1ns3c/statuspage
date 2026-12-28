@@ -1,0 +1,34 @@
+name: python und lint checker
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+    #1. Code auschecken
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13.5'
+
+      - name: pre-commit installieren
+        run: pip install pre-commit
+
+      - name: pre-committen
+        run: pre-commit run --all-files
+
+      - name: Run python script
+        run: python -m py_compile mini-web-app.py
