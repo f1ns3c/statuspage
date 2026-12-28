@@ -1,4 +1,4 @@
-#v.02
+v.02
 from http.server import BaseHTTPRequestHandler,HTTPServer
 import os
 
